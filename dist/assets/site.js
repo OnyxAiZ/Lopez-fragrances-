@@ -14,11 +14,15 @@ const logoNav = document.querySelector('.logo-nav');
 const wordmark = document.querySelector('.brand-wordmark');
 const logoToggle = logoNav.querySelector('.logo-toggle');
 const navigation = document.querySelector('#main-nav');
-const cartToggle = document.querySelector('.topbar .cart-toggle');
+const topbar = logoNav.closest('.topbar');
+const cartToggle = topbar.querySelector('.cart-toggle');
 const cartDialog = document.querySelector('#cart-dialog');
 const cartCatalog = cartDialog.querySelector('.cart-catalog');
+const perfumeSection = document.querySelector('[data-nav-reveal]');
 let openedByToggle = false;
 let previousScroll = Math.max(0, window.scrollY);
+let pastPerfumeStart = false;
+let autoNavTimer;
 
 function setNavigation(open, restoreFocus = false) {
   if (!open && (restoreFocus || navigation.contains(document.activeElement))) {
@@ -28,7 +32,11 @@ function setNavigation(open, restoreFocus = false) {
   logoNav.toggleAttribute('data-open', open);
   logoToggle.setAttribute('aria-expanded', String(open));
   navigation.inert = !open;
-  if (!open) openedByToggle = false;
+  if (!open) {
+    openedByToggle = false;
+    clearTimeout(autoNavTimer);
+    autoNavTimer = undefined;
+  }
 }
 
 logoNav.addEventListener('pointerenter', (event) => {
@@ -36,7 +44,7 @@ logoNav.addEventListener('pointerenter', (event) => {
 });
 
 logoNav.addEventListener('pointerleave', (event) => {
-  if (event.pointerType !== 'mouse' || openedByToggle) return;
+  if (event.pointerType !== 'mouse' || openedByToggle || autoNavTimer !== undefined) return;
   if (!navigation.contains(document.activeElement)) setNavigation(false);
 });
 
@@ -67,10 +75,26 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-function updateHeaderOnScroll() {
+function updateHeaderOnScroll(event) {
   const currentScroll = Math.max(0, window.scrollY);
   wordmark.hidden = currentScroll > 0;
-  if (currentScroll > previousScroll && logoNav.hasAttribute('data-open')) setNavigation(false);
+  const section = perfumeSection.getBoundingClientRect();
+  const pastStart = section.top <= topbar.offsetHeight;
+  if (event?.type === 'scroll' && currentScroll > previousScroll) {
+    if (pastStart && !pastPerfumeStart && section.bottom > topbar.offsetHeight && !document.querySelector('dialog[open]')) {
+      setNavigation(true);
+      clearTimeout(autoNavTimer);
+      autoNavTimer = setTimeout(() => {
+        autoNavTimer = undefined;
+        if (!openedByToggle && !logoNav.matches(':hover') && !navigation.contains(document.activeElement)) {
+          setNavigation(false);
+        }
+      }, 5000);
+    } else if (autoNavTimer === undefined && logoNav.hasAttribute('data-open')) {
+      setNavigation(false);
+    }
+  }
+  pastPerfumeStart = pastStart;
   previousScroll = currentScroll;
 }
 
@@ -109,18 +133,22 @@ function formatPrice(price) {
   return `₦${priceFormatter.format(price)}`;
 }
 
-for (const tag of document.querySelectorAll('[data-price-for]')) {
-  const product = productsById.get(tag.dataset.priceFor);
-  if (product) tag.textContent = formatPrice(product.price);
+function formatProductPrice(product, quantity = 1) {
+  const price = formatPrice(product.price * quantity);
+  return product.priceEstimated ? `${price} (est.)` : price;
 }
 
-const addDialog = document.querySelector('#add-to-cart-dialog');
-const addForm = addDialog.querySelector('form');
+for (const tag of document.querySelectorAll('[data-price-for]')) {
+  const product = productsById.get(tag.dataset.priceFor);
+  if (product) tag.textContent = formatProductPrice(product);
+}
+
 const cartIcon = cartToggle.querySelector('.cart-icon');
 const cartBadge = cartToggle.querySelector('.cart-badge');
 const cartCountDescription = document.querySelector('#cart-count-description');
 const cartAnnouncement = document.querySelector('.cart-announcement');
 const cartHeadingCount = cartDialog.querySelector('.cart-heading-count');
+const cartUpdates = cartDialog.querySelector('.cart-updates');
 const cartItems = cartDialog.querySelector('.cart-items');
 const cartEmpty = cartDialog.querySelector('.cart-empty');
 const cartOrder = cartDialog.querySelector('.cart-order');
@@ -136,8 +164,6 @@ const cartTemplate = document.querySelector('#cart-item');
 const cartMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const cartKey = 'lopez-fragrances-cart';
 const cart = new Map();
-let pendingProduct;
-let addTrigger;
 
 function restoreCart() {
   try {
@@ -159,20 +185,36 @@ function renderCart() {
     product: productsById.get(id),
     quantity,
   }));
-  const items = lines.map(({ product, quantity }) => {
+  const items = lines.map(({ product, quantity }, index) => {
     const item = cartTemplate.content.firstElementChild.cloneNode(true);
-    const { id, name, brand, size, price, image } = product;
+    const { id, name, brand, size, image } = product;
     item.querySelector('.cart-item-image img').src = image;
     item.querySelector('.cart-item-brand').textContent = `${brand} · ${size} mL`;
     item.querySelector('.cart-item-name').textContent = name;
-    item.querySelector('.cart-item-price').textContent = formatPrice(price);
-    item.querySelector('.cart-item-quantity').textContent = `Qty ${quantity}`;
+    item.querySelector('.cart-item-price').textContent = formatProductPrice(product, quantity);
+    item.querySelector('.cart-item-quantity').textContent = priceFormatter.format(quantity);
+    const stepper = item.querySelector('.cart-item-stepper');
+    const [decrease, increase] = stepper.querySelectorAll('button');
+    stepper.setAttribute('aria-label', `Quantity for ${name}`);
+    decrease.setAttribute('aria-label', `Decrease quantity for ${name}`);
+    decrease.setAttribute('aria-disabled', String(quantity === 1));
+    increase.setAttribute('aria-label', `Increase quantity for ${name}`);
+    stepper.addEventListener('click', (event) => {
+      const control = event.target.closest('button');
+      if (!control || control.getAttribute('aria-disabled') === 'true') return;
+      const updated = quantity + Number(control.value);
+      cart.set(id, updated);
+      const count = saveCart();
+      cartItems.children[index].querySelector(`.cart-item-stepper button[value="${control.value}"]`)
+        .focus({ preventScroll: true });
+      cartUpdates.textContent = `${name}, quantity ${updated}. ${count} in your cart.`;
+    });
     const remove = item.querySelector('.cart-remove');
     remove.setAttribute('aria-label', `Remove ${name} from cart`);
     remove.addEventListener('click', () => {
       cart.delete(id);
       const remaining = saveCart();
-      cartAnnouncement.textContent = `${name} removed. ${remaining} in your cart.`;
+      cartUpdates.textContent = `${name} removed. ${remaining} in your cart.`;
       (cartItems.querySelector('.cart-remove') ?? cartDialog.querySelector('.cart-close')).focus();
     });
     return item;
@@ -192,16 +234,18 @@ function renderCart() {
   cartHeadingCount.hidden = itemCount === 0;
 
   const total = lines.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0);
-  cartTotal.textContent = formatPrice(total);
-  const order = lines.map(({ product: { brand, name, size, price }, quantity }) => (
-    `${quantity} × ${brand} ${name} (${size} mL) — ${formatPrice(price * quantity)}`
+  const estimated = lines.some(({ product }) => product.priceEstimated);
+  const totalPrice = formatPrice(total);
+  cartTotal.textContent = estimated ? `${totalPrice} (est.)` : totalPrice;
+  const order = lines.map(({ product, quantity }) => (
+    `${quantity} × ${product.brand} ${product.name} (${product.size} mL) — ${formatProductPrice(product, quantity)}`
   ));
   const draft = items.length ? [
     'Hello Lopez Fragrances! I’d like to order:',
     '',
     ...order,
     '',
-    `Total: ${formatPrice(total)}`,
+    `${estimated ? 'Estimated total' : 'Total'}: ${totalPrice}`,
   ].join('\n') : '';
 
   whatsappOrder.href = draft ? `${whatsappOrderUrl}?text=${encodeURIComponent(draft)}` : whatsappOrderUrl;
@@ -274,14 +318,11 @@ function animateCartDrop(product, start) {
   flight.oncancel = () => bottle.remove();
 }
 
-function openAddDialog(id, trigger) {
-  const product = productsById.get(id);
-  if (!product) return;
-  pendingProduct = id;
-  addTrigger = trigger;
-  addDialog.querySelector('.add-product-name').textContent = product.name;
-  addDialog.querySelector('.add-product-price').textContent = formatPrice(product.price);
-  addDialog.showModal();
+function addProductToCart(product, quantity, start) {
+  cart.set(product.id, (cart.get(product.id) ?? 0) + quantity);
+  const count = saveCart();
+  cartAnnouncement.textContent = `${quantity} × ${product.name} added. ${count} in your cart.`;
+  animateCartDrop(product, start);
 }
 
 for (const button of document.querySelectorAll('[data-shop-product]')) {
@@ -289,20 +330,9 @@ for (const button of document.querySelectorAll('[data-shop-product]')) {
 }
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-shop-product]');
-  if (button) openAddDialog(button.dataset.shopProduct, button);
-});
-
-addForm.addEventListener('submit', (event) => {
-  if (event.submitter?.value !== 'add') return;
-  event.preventDefault();
-  const product = productsById.get(pendingProduct);
-  const start = event.submitter.getBoundingClientRect();
-  cart.set(pendingProduct, (cart.get(pendingProduct) ?? 0) + 1);
-  const count = saveCart();
-  addDialog.close();
-  addTrigger.focus({ preventScroll: true });
-  cartAnnouncement.textContent = `${product.name} added. ${count} in your cart.`;
-  animateCartDrop(product, start);
+  if (!button) return;
+  const product = productsById.get(button.dataset.shopProduct);
+  if (product) addProductToCart(product, 1, button.getBoundingClientRect());
 });
 
 restoreCart();

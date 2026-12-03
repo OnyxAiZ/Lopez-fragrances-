@@ -1,0 +1,99 @@
+.product-name-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.product-name-button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .13em; }
+.product-name-button:focus-visible { outline-color: #8a582a; }
+
+.product-preview {
+  width: min(880px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid #8d6c43;
+  background: #15100d;
+  color: var(--ivory);
+  box-shadow: 0 24px 90px #000b;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.product-preview::backdrop { background: #090705ce; backdrop-filter: blur(5px); }
+.product-preview[open] { animation: product-preview-in .25s ease-out both; }
+@keyframes product-preview-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.product-preview-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+.product-preview-art {
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: radial-gradient(ellipse at 50% 55%, #f7ecdc, #d9c4a8 83%);
+}
+.product-preview-bottle {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 51vh, 420px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.product-preview-copy { min-width: 0; padding: clamp(24px, 4vw, 44px); }
+.product-preview-copy p { margin: 0; }
+.product-preview-brand { color: var(--gold); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.product-preview-copy h2 {
+  margin: 6px 0 10px;
+  font: 500 clamp(2.35rem, 4.7vw, 3.65rem)/.98 var(--serif);
+  overflow-wrap: break-word;
+}
+.product-preview-format { font-size: .88rem; color: var(--muted); }
+.product-preview-copy .product-preview-price { margin-top: 8px; color: var(--gold); font-size: 1.13rem; font-weight: 700; }
+.product-preview-profile { margin-top: 21px; padding: 15px 0 18px; border-block: 1px solid var(--line); }
+.product-preview-profile h3 { margin: 0 0 8px; color: var(--ivory); font-size: .92rem; }
+.product-preview-profile p, .product-preview-notes dd { color: #cbbba6; font-size: .875rem; }
+.product-preview-notes { display: grid; gap: 5px; margin: 0; }
+.product-preview-notes > div { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
+.product-preview-notes dt { color: var(--gold); font-size: .85rem; font-weight: 700; }
+.product-preview-notes dd { margin: 0; }
+.product-preview-purchase { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin: 16px 0; }
+.product-preview-quantity, .product-preview-total { display: grid; gap: 5px; }
+.product-preview-purchase span { color: var(--muted); font-size: .8rem; }
+.product-preview-total { text-align: end; }
+.product-preview-subtotal { color: var(--ivory); font-size: 1.12rem; font-weight: 700; }
+.product-preview-stepper { display: grid; grid-template-columns: 44px minmax(34px, auto) 44px; align-items: center; text-align: center; border: 1px solid var(--line); }
+.product-preview-stepper button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.product-preview-stepper button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.product-preview-stepper button:not([aria-disabled="true"]):hover { background: #332719; }
+.product-preview-stepper .product-preview-count { padding-inline: 5px; color: var(--ivory); font-size: 1rem; }
+.product-preview-actions { display: grid; grid-template-columns: minmax(68px, .65fr) minmax(0, 1.35fr); gap: 10px; }
+.product-preview-actions button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #8d6c43;
+  background: transparent;
+  color: var(--ivory);
+  font-weight: 700;
+  cursor: pointer;
+}
+.product-preview-actions button:hover { background: #332719; }
+.product-preview-actions .product-preview-add { background: var(--gold); color: #1f150e; border-color: var(--gold); }
+.product-preview-actions .product-preview-add:hover { background: var(--ivory); border-color: var(--ivory); }
+
+@media (max-width: 660px) {
+  .product-preview { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .product-preview-layout { grid-template-columns: minmax(0, 1fr); }
+  .product-preview-art { padding: 14px 20px; }
+  .product-preview-bottle { height: clamp(120px, 25dvh, 184px); }
+  .product-preview-copy { padding: 20px; }
+}

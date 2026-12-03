@@ -28,14 +28,18 @@
     image.src = product.image;
     image.width = product.width;
     image.height = product.height;
-    card.querySelector('h3').textContent = product.name;
+    const photo = card.querySelector('.catalog-photo');
+    photo.dataset.previewProduct = product.id;
+    photo.setAttribute('aria-label', `Preview ${product.name} by ${product.brand}`);
+    const name = card.querySelector('.product-name-button');
+    name.textContent = product.name;
+    name.dataset.previewProduct = product.id;
     card.querySelector('.catalog-product-brand').textContent = product.brand;
     card.querySelector('.catalog-product-size').textContent = `${product.strength} · ${product.size} mL`;
-    card.querySelector('.catalog-product-price').textContent = formatPrice(product.price);
-    for (const button of card.querySelectorAll('button')) {
-      button.dataset.shopProduct = product.id;
-      button.setAttribute('aria-label', `Add ${product.name} by ${product.brand} to cart`);
-    }
+    card.querySelector('.catalog-product-price').textContent = formatProductPrice(product);
+    const add = card.querySelector('.catalog-add');
+    add.dataset.shopProduct = product.id;
+    add.setAttribute('aria-label', `Add ${product.name} by ${product.brand} to cart`);
     return card;
   }
 

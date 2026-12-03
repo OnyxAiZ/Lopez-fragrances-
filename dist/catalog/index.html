@@ -8,9 +8,12 @@
   <title>Perfume Catalog | Lopez Fragrances</title>
   <link rel="stylesheet" href="/assets/fonts.css">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/product-preview.css">
   <link rel="stylesheet" href="/assets/catalog.css">
   <script src="/assets/catalog-products.js" defer></script>
+  <script src="/assets/fragrance-profiles.js" defer></script>
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/product-preview.js" defer></script>
   <script src="/assets/catalog.js" defer></script>
 </head>
 <body class="catalog-page">
@@ -29,7 +32,7 @@
           <a href="/">Home</a>
           <a href="/catalog/" aria-current="page">Catalog</a>
           <a href="/#about">About</a>
-          <a href="/#contact">Contact</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </div>
@@ -46,12 +49,12 @@
         <h1 id="catalog-title">Perfume <em>catalog</em></h1>
       </div>
       <div class="catalog-still-life" aria-hidden="true">
-        <img src="/assets/catalog/yara.webp" width="254" height="575" alt="">
+        <img src="/assets/stock/oud-ameeri.webp" width="465" height="1150" alt="">
         <img src="/assets/aristocrat.webp" width="186" height="545" alt="">
-        <img src="/assets/catalog/turathi-blue.webp" width="431" height="662" alt="">
+        <img src="/assets/stock/fabulous-marudhai.webp" width="622" height="805" alt="">
       </div>
     </section>
-    <div class="light-section catalog-content">
+    <div class="light-section catalog-content" data-nav-reveal>
       <div class="catalog-shell">
         <section class="catalog-filters" aria-label="Filter perfumes" hidden>
           <div class="catalog-filter-groups">
@@ -91,19 +94,57 @@
       </div>
     </div>
   </main>
-  <footer class="footer"><span>Lopez Fragrances</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="/assets/lopez-mark.webp" width="742" height="960" alt="" loading="lazy">
+        <div>
+          <p class="footer-name">Lopez Fragrances</p>
+          <p class="footer-slogan">Elevate your presence.</p>
+        </div>
+      </div>
+      <section id="contact" aria-labelledby="contact-title" tabindex="-1">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact-links">
+          <a href="https://wa.me/2348100789016" aria-label="Chat with Lopez Fragrances on WhatsApp at 08100789016">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.224-.644.075-.297-.15-1.255-.463-2.39-1.475-.882-.787-1.477-1.76-1.65-2.057-.174-.298-.019-.459.13-.607.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.793.372-.272.297-1.04 1.017-1.04 2.48 0 1.464 1.065 2.877 1.214 3.076.148.198 2.095 3.2 5.076 4.488.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.435-9.884 9.888-9.884a9.82 9.82 0 0 1 6.99 2.897 9.825 9.825 0 0 1 2.893 6.997c-.003 5.45-4.437 9.882-9.887 9.882m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.555 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://www.instagram.com/Lopez_fragrances/" aria-label="Instagram: @Lopez_fragrances">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.3"/>
+              <circle cx="12" cy="12" r="4.25"/>
+              <circle cx="17.6" cy="6.6" r="1.15" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>@Lopez_fragrances</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Lopez Fragrances. All rights reserved.</small>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/catalog/">Catalog</a>
+        <a href="/#about">About</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
   <template id="catalog-card">
     <article class="catalog-product">
-      <button class="product-visual catalog-photo" type="button" aria-haspopup="dialog">
+      <button class="product-visual catalog-photo" type="button" aria-haspopup="dialog" aria-controls="product-preview">
         <img alt="" loading="lazy" decoding="async">
       </button>
       <div class="catalog-product-details">
         <p class="catalog-product-brand"></p>
-        <h3></h3>
+        <h3><button type="button" class="product-name-button" aria-haspopup="dialog" aria-controls="product-preview"></button></h3>
         <p class="catalog-product-size"></p>
         <div class="catalog-product-action">
           <p class="catalog-product-price"></p>
-          <button type="button" class="catalog-add" aria-haspopup="dialog">
+          <button type="button" class="catalog-add">
             <span class="cart-icon" aria-hidden="true"></span>
           </button>
         </div>
@@ -115,6 +156,7 @@
       <form method="dialog"><button type="submit" class="cart-close" aria-label="Close cart" autofocus>×</button></form>
       <h2 id="cart-title">Your cart</h2>
       <p class="cart-heading-count" hidden></p>
+      <div class="cart-updates visually-hidden" role="status"></div>
     </header>
     <div class="cart-body">
       <div class="cart-empty">
@@ -139,12 +181,44 @@
       <a class="cart-catalog" href="#catalog-results">Browse the catalog</a>
     </div>
   </dialog>
-  <dialog class="cart-dialog" id="add-to-cart-dialog" aria-labelledby="add-to-cart-title" aria-describedby="add-to-cart-product">
-    <h2 id="add-to-cart-title">Add to cart?</h2>
-    <p id="add-to-cart-product"><strong class="add-product-name"></strong> <span class="add-product-price"></span></p>
-    <form class="cart-actions" method="dialog">
-      <button class="cta" type="submit" value="cancel" autofocus>Cancel</button>
-      <button class="cta cart-confirm" type="submit" value="add">Add to cart</button>
+  <dialog class="product-preview" id="product-preview" aria-labelledby="product-preview-name">
+    <form class="product-preview-layout" method="dialog">
+      <div class="product-preview-art">
+        <img class="product-preview-bottle" alt="">
+      </div>
+      <div class="product-preview-copy">
+        <p class="product-preview-brand"></p>
+        <h2 id="product-preview-name" tabindex="-1" autofocus></h2>
+        <p class="product-preview-format"></p>
+        <p class="product-preview-price"></p>
+        <section class="product-preview-profile" aria-labelledby="product-preview-profile-title">
+          <h3 id="product-preview-profile-title">Scent profile</h3>
+          <dl class="product-preview-notes" hidden>
+            <div><dt>Top</dt><dd></dd></div>
+            <div><dt>Heart</dt><dd></dd></div>
+            <div><dt>Base</dt><dd></dd></div>
+          </dl>
+          <p class="product-preview-highlights" hidden></p>
+        </section>
+        <div class="product-preview-purchase">
+          <div class="product-preview-quantity">
+            <span id="product-preview-quantity-label">Quantity</span>
+            <div class="product-preview-stepper" role="group" aria-labelledby="product-preview-quantity-label">
+              <button type="button" class="product-preview-minus" aria-label="Decrease quantity">−</button>
+              <span class="product-preview-count" aria-live="polite">1</span>
+              <button type="button" class="product-preview-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="product-preview-total">
+            <span>Total</span>
+            <output class="product-preview-subtotal" aria-label="Selected quantity total"></output>
+          </div>
+        </div>
+        <div class="product-preview-actions">
+          <button type="submit" value="back">Back</button>
+          <button type="submit" value="add" class="product-preview-add">Add to cart</button>
+        </div>
+      </div>
     </form>
   </dialog>
   <template id="cart-item">
@@ -156,7 +230,11 @@
         <span class="cart-item-price"></span>
       </div>
       <div class="cart-item-actions">
-        <span class="cart-item-quantity"></span>
+        <div class="cart-item-stepper" role="group">
+          <button type="button" value="-1">−</button>
+          <span class="cart-item-quantity"></span>
+          <button type="button" value="1">+</button>
+        </div>
         <button class="cart-remove" type="button">Remove</button>
       </div>
     </li>

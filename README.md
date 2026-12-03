@@ -1,6 +1,6 @@
 # Lopez Fragrances
 
-This is the complete static storefront. The HTML, CSS, JavaScript, logo, product photography, and fonts are in `dist/`. The site runs without a framework, package installation, build step, environment variables, or a backend.
+This export contains the December 3, 2026 storefront, including the updated stock catalog, product photos, and scent previews. The HTML, CSS, JavaScript, logo, product photography, and fonts are in `dist/`. The site runs without a framework, package installation, build step, environment variables, or a backend.
 
 ## Run locally
 
@@ -49,6 +49,7 @@ Lopez-Fragrances/
     ├── catalog/index.html
     └── assets/
         ├── catalog/
+        ├── stock/
         └── site scripts, styles, fonts, logo, and images
 ```
 

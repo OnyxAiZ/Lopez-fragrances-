@@ -29,7 +29,7 @@ signupPreview.querySelector('button').disabled = false;
 const perfumePreviews = {
   aristocrat: ['Eau de Parfum · 200 mL', 'A presence of its own.', 'Bright citrus and a spark of ginger give way to warm amber and a smooth sandalwood finish.'],
   tiger: ['Ahmed Al Maghribi · Extrait de Parfum · 100 mL', 'Spice over warm woods.', 'Ginger, black pepper and bergamot open into white florals, with cedarwood, oud, amber and musk at the base.'],
-  asad: ['Lattafa · Eau de Parfum · 100 mL', 'Pepper, coffee and warm vanilla.', 'Black pepper, pineapple and tobacco open into coffee and patchouli, with amber, vanilla and dry woods at the base.'],
+  'oud-ameeri': ['Surrati · Eau de Parfum · 100 mL', 'Rose, cedar and warm amber.', 'Rose and patchouli lead into a floral cedar heart, followed by amber and cinnamon.'],
   reef: ['Reef Perfumes · Eau de Parfum · 100 mL', 'Spice, herbs and oud.', 'Saffron opens the fragrance before aromatic rosemary gives way to an oud base.']
 };
 const lineupButtons = [...document.querySelectorAll('.lineup-bottle')];
@@ -40,10 +40,11 @@ let previewIndex = 0;
 const edgeAnimations = new WeakMap();
 
 function updatePreviewPrice(perfume) {
-  const price = formatPrice(productsById.get(perfume.dataset.perfume).price);
+  const price = formatProductPrice(productsById.get(perfume.dataset.perfume));
   const name = perfume.querySelector('.lineup-name').textContent;
   previewPrice.textContent = price;
-  previewPrice.setAttribute('aria-label', `${price}, add ${name} to cart`);
+  previewPrice.dataset.previewProduct = perfume.dataset.perfume;
+  previewPrice.setAttribute('aria-label', `Preview ${name}, ${price}`);
 }
 
 updatePreviewPrice(lineupButtons[previewIndex]);
@@ -91,7 +92,3 @@ document.querySelectorAll('[data-step]').forEach((button) => {
     showPerfume((previewIndex + direction + lineupButtons.length) % lineupButtons.length, direction);
   });
 });
-previewPrice.addEventListener('click', () => {
-  openAddDialog(lineupButtons[previewIndex].dataset.perfume, previewPrice);
-});
-previewPrice.disabled = false;
