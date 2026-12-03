@@ -33,10 +33,13 @@
         </nav>
       </div>
     </div>
-    <button class="cart-toggle" type="button" aria-label="Cart" aria-haspopup="dialog" aria-controls="cart-dialog">
+    <button class="cart-toggle" type="button" aria-label="Cart" aria-describedby="cart-count-description" aria-haspopup="dialog" aria-controls="cart-dialog">
       <span class="cart-icon" aria-hidden="true"></span>
+      <span class="cart-badge" aria-hidden="true" hidden></span>
     </button>
   </header>
+  <span id="cart-count-description" class="visually-hidden">0 items</span>
+  <p class="cart-announcement visually-hidden" role="status"></p>
   <main id="main">
     <section class="catalog-masthead" id="top" aria-labelledby="catalog-title" tabindex="-1">
       <div class="catalog-shell">
@@ -107,24 +110,34 @@
       </div>
     </article>
   </template>
-  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
-    <form method="dialog"><button type="submit" class="cart-close" aria-label="Close cart" autofocus>×</button></form>
-    <h2 id="cart-title">Your cart</h2>
-    <p class="cart-empty">Your cart is empty.</p>
-    <ul class="cart-items" aria-label="Perfumes in your cart" hidden></ul>
-    <div class="cart-order" hidden>
-      <p class="cart-total"><span>Total</span><strong></strong></p>
-      <div class="cart-order-links">
-        <a class="cta cart-order-whatsapp" href="https://wa.me/2348100789016" target="_blank" rel="noopener">Order on WhatsApp</a>
-        <a class="cta cart-order-instagram" href="https://ig.me/m/lopez_fragrances" target="_blank" rel="noopener" aria-describedby="instagram-order-status">Order on Instagram</a>
+  <dialog class="cart-dialog cart-drawer" id="cart-dialog" aria-labelledby="cart-title">
+    <header class="cart-heading">
+      <form method="dialog"><button type="submit" class="cart-close" aria-label="Close cart" autofocus>×</button></form>
+      <h2 id="cart-title">Your cart</h2>
+      <p class="cart-heading-count" hidden></p>
+    </header>
+    <div class="cart-body">
+      <div class="cart-empty">
+        <span class="cart-empty-mark" aria-hidden="true"><span class="cart-icon"></span></span>
+        <p>Your cart is empty.</p>
       </div>
-      <p class="cart-order-note" id="instagram-order-status" role="status">Paste your copied order into the Instagram chat.</p>
-      <div class="cart-order-copy" hidden>
-        <label for="instagram-order-message">Order summary</label>
-        <textarea id="instagram-order-message" rows="5" readonly></textarea>
-      </div>
+      <ul class="cart-items" aria-label="Perfumes in your cart" hidden></ul>
     </div>
-    <a class="cart-catalog" href="#catalog-results">Browse the catalog <span aria-hidden="true">↗</span></a>
+    <div class="cart-footer">
+      <div class="cart-order" hidden>
+        <p class="cart-total"><span>Total</span><strong></strong></p>
+        <div class="cart-order-links">
+          <a class="cta cart-order-whatsapp" href="https://wa.me/2348100789016" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="cta cart-order-instagram" href="https://ig.me/m/lopez_fragrances" target="_blank" rel="noopener" aria-describedby="instagram-order-status">Order on Instagram</a>
+        </div>
+        <p class="cart-order-note" id="instagram-order-status" role="status">Paste your copied order into the Instagram chat.</p>
+        <div class="cart-order-copy" hidden>
+          <label for="instagram-order-message">Order summary</label>
+          <textarea id="instagram-order-message" rows="5" readonly></textarea>
+        </div>
+      </div>
+      <a class="cart-catalog" href="#catalog-results">Browse the catalog</a>
+    </div>
   </dialog>
   <dialog class="cart-dialog" id="add-to-cart-dialog" aria-labelledby="add-to-cart-title" aria-describedby="add-to-cart-product">
     <h2 id="add-to-cart-title">Add to cart?</h2>
@@ -136,9 +149,16 @@
   </dialog>
   <template id="cart-item">
     <li class="cart-item">
-      <div><strong class="cart-item-name"></strong><span class="cart-item-price"></span></div>
-      <span class="cart-item-quantity"></span>
-      <button class="cart-remove" type="button">Remove</button>
+      <span class="cart-item-image"><img alt="" loading="lazy" decoding="async"></span>
+      <div class="cart-item-details">
+        <span class="cart-item-brand"></span>
+        <strong class="cart-item-name"></strong>
+        <span class="cart-item-price"></span>
+      </div>
+      <div class="cart-item-actions">
+        <span class="cart-item-quantity"></span>
+        <button class="cart-remove" type="button">Remove</button>
+      </div>
     </li>
   </template>
 </body>

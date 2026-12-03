@@ -116,6 +116,11 @@ for (const tag of document.querySelectorAll('[data-price-for]')) {
 
 const addDialog = document.querySelector('#add-to-cart-dialog');
 const addForm = addDialog.querySelector('form');
+const cartIcon = cartToggle.querySelector('.cart-icon');
+const cartBadge = cartToggle.querySelector('.cart-badge');
+const cartCountDescription = document.querySelector('#cart-count-description');
+const cartAnnouncement = document.querySelector('.cart-announcement');
+const cartHeadingCount = cartDialog.querySelector('.cart-heading-count');
 const cartItems = cartDialog.querySelector('.cart-items');
 const cartEmpty = cartDialog.querySelector('.cart-empty');
 const cartOrder = cartDialog.querySelector('.cart-order');
@@ -128,6 +133,7 @@ const instagramPrompt = instagramStatus.textContent;
 const instagramOrderCopy = cartOrder.querySelector('.cart-order-copy');
 const instagramMessage = cartOrder.querySelector('#instagram-order-message');
 const cartTemplate = document.querySelector('#cart-item');
+const cartMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const cartKey = 'lopez-fragrances-cart';
 const cart = new Map();
 let pendingProduct;
@@ -155,7 +161,9 @@ function renderCart() {
   }));
   const items = lines.map(({ product, quantity }) => {
     const item = cartTemplate.content.firstElementChild.cloneNode(true);
-    const { id, name, price } = product;
+    const { id, name, brand, size, price, image } = product;
+    item.querySelector('.cart-item-image img').src = image;
+    item.querySelector('.cart-item-brand').textContent = `${brand} · ${size} mL`;
     item.querySelector('.cart-item-name').textContent = name;
     item.querySelector('.cart-item-price').textContent = formatPrice(price);
     item.querySelector('.cart-item-quantity').textContent = `Qty ${quantity}`;
@@ -163,7 +171,8 @@ function renderCart() {
     remove.setAttribute('aria-label', `Remove ${name} from cart`);
     remove.addEventListener('click', () => {
       cart.delete(id);
-      saveCart();
+      const remaining = saveCart();
+      cartAnnouncement.textContent = `${name} removed. ${remaining} in your cart.`;
       (cartItems.querySelector('.cart-remove') ?? cartDialog.querySelector('.cart-close')).focus();
     });
     return item;
@@ -172,6 +181,15 @@ function renderCart() {
   cartItems.hidden = items.length === 0;
   cartEmpty.hidden = items.length > 0;
   cartOrder.hidden = items.length === 0;
+
+  const itemCount = lines.reduce((sum, { quantity }) => sum + quantity, 0);
+  const formattedCount = priceFormatter.format(itemCount);
+  const countLabel = `${formattedCount} ${itemCount === 1 ? 'item' : 'items'}`;
+  cartBadge.textContent = formattedCount;
+  cartBadge.hidden = itemCount === 0;
+  cartCountDescription.textContent = `${countLabel} in your cart`;
+  cartHeadingCount.textContent = countLabel;
+  cartHeadingCount.hidden = itemCount === 0;
 
   const total = lines.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0);
   cartTotal.textContent = formatPrice(total);
@@ -190,6 +208,7 @@ function renderCart() {
   instagramMessage.value = draft;
   instagramOrderCopy.hidden = true;
   instagramStatus.textContent = instagramPrompt;
+  return countLabel;
 }
 
 instagramOrder.addEventListener('click', async () => {
@@ -214,7 +233,45 @@ function saveCart() {
   } catch {
     // The cart still works for the current page if storage is unavailable.
   }
-  renderCart();
+  return renderCart();
+}
+
+function animateCartDrop(product, start) {
+  if (cartMotion.matches || typeof cartBadge.animate !== 'function') return;
+
+  const target = cartIcon.getBoundingClientRect();
+  const x = start.left + start.width / 2;
+  const y = start.top + start.height / 2;
+  const dx = target.left + target.width / 2 - x;
+  const dy = target.top + target.height / 2 - y;
+  const aboveCart = Math.max(10 - y, dy - 24);
+  const frame = (left, top, scale, tilt) => (
+    `translate3d(${left}px, ${top}px, 0) translate(-50%, -50%) rotate(${tilt}deg) scale(${scale})`
+  );
+
+  const bottle = document.createElement('img');
+  bottle.className = 'cart-flight';
+  bottle.src = product.image;
+  bottle.alt = '';
+  bottle.setAttribute('aria-hidden', 'true');
+  bottle.style.left = `${x}px`;
+  bottle.style.top = `${y}px`;
+  document.body.append(bottle);
+
+  const flight = bottle.animate([
+    { transform: frame(0, 0, .65, -10), opacity: .2, easing: 'ease-out' },
+    { transform: frame(dx * .1, -18, 1, -8), opacity: 1, offset: .16, easing: 'cubic-bezier(.25,.65,.35,1)' },
+    { transform: frame(dx, aboveCart, .43, 6), opacity: 1, offset: .82, easing: 'ease-in' },
+    { transform: frame(dx, dy, .12, 0), opacity: 0 },
+  ], { duration: 760, fill: 'both' });
+
+  flight.onfinish = () => {
+    bottle.remove();
+    if (!cartBadge.hidden && !cartMotion.matches) {
+      cartBadge.animate([{ scale: 1 }, { scale: 1.26 }, { scale: 1 }], { duration: 300 });
+    }
+  };
+  flight.oncancel = () => bottle.remove();
 }
 
 function openAddDialog(id, trigger) {
@@ -238,11 +295,14 @@ document.addEventListener('click', (event) => {
 addForm.addEventListener('submit', (event) => {
   if (event.submitter?.value !== 'add') return;
   event.preventDefault();
+  const product = productsById.get(pendingProduct);
+  const start = event.submitter.getBoundingClientRect();
   cart.set(pendingProduct, (cart.get(pendingProduct) ?? 0) + 1);
-  saveCart();
+  const count = saveCart();
   addDialog.close();
   addTrigger.focus({ preventScroll: true });
-  cartDialog.showModal();
+  cartAnnouncement.textContent = `${product.name} added. ${count} in your cart.`;
+  animateCartDrop(product, start);
 });
 
 restoreCart();

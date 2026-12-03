@@ -91,12 +91,6 @@ document.querySelectorAll('[data-step]').forEach((button) => {
     showPerfume((previewIndex + direction + lineupButtons.length) % lineupButtons.length, direction);
   });
 });
-document.querySelectorAll('[data-preview]').forEach((link) => {
-  link.addEventListener('click', () => {
-    showPerfume(lineupButtons.findIndex((button) => button.dataset.perfume === link.dataset.preview));
-  });
-});
-
 previewPrice.addEventListener('click', () => {
   openAddDialog(lineupButtons[previewIndex].dataset.perfume, previewPrice);
 });

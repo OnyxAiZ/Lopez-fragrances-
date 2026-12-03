@@ -158,7 +158,6 @@
   }
 
   const featured = drawFeatured();
-  const aristocrat = profiles.find(({ id }) => id === 'aristocrat');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controls = banner.querySelector('.scent-controls');
   const previous = controls.querySelector('[data-scent-action="previous"]');
@@ -191,9 +190,9 @@
     scenes.forEach((scene) => scene.classList.remove('is-outgoing'));
   }
 
-  function show(index, { animate = true, announce = false, requestedProfile } = {}) {
+  function show(index, { animate = true, announce = false } = {}) {
     current = (index + featured.length) % featured.length;
-    const profile = requestedProfile ?? featured[current];
+    const profile = featured[current];
     const outgoing = scenes[activeScene];
     const changingScene = outgoing.dataset.scent !== profile.id;
     const crossfade = changingScene && animate && !motion.matches && typeof intro.animate === 'function';
@@ -246,13 +245,6 @@
     }
   }
 
-  function showAristocrat() {
-    const index = featured.indexOf(aristocrat);
-    holdingNotes = true;
-    show(index === -1 ? current : index, { requestedProfile: aristocrat });
-    schedule();
-  }
-
   show(0, { animate: false });
   schedule();
   controls.hidden = false;
@@ -288,9 +280,6 @@
   link.addEventListener('click', () => {
     holdingNotes = true;
     schedule();
-  });
-  document.querySelectorAll('.product-card a[href="#fragrance"]').forEach((anchor) => {
-    anchor.addEventListener('click', showAristocrat);
   });
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => {
