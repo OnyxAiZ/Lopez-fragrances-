@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090908">
+  <meta name="description" content="Shop perfumes at Lopez Fragrances. Browse fruity, fresh, floral, and warm fragrances with prices in Nigerian naira.">
+  <title>Perfume Catalog | Lopez Fragrances</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/catalog.css">
+  <script src="/assets/catalog-products.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/catalog.js" defer></script>
+</head>
+<body class="catalog-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="brand-wordmark" href="/" aria-label="Lopez Fragrances home">
+    <span class="brand-name">Lopez</span>
+    <span class="brand-category">Fragrances</span>
+  </a>
+  <header class="topbar">
+    <div class="logo-nav">
+      <button class="logo-toggle" type="button" aria-label="Lopez Fragrances navigation" aria-expanded="false" aria-controls="main-nav">
+        <img src="/assets/lopez-mark.webp" width="742" height="960" alt="" fetchpriority="high">
+      </button>
+      <div class="nav-extension">
+        <nav id="main-nav" aria-label="Main navigation" inert>
+          <a href="/">Home</a>
+          <a href="/catalog/" aria-current="page">Catalog</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+    <button class="cart-toggle" type="button" aria-label="Cart" aria-haspopup="dialog" aria-controls="cart-dialog">
+      <span class="cart-icon" aria-hidden="true"></span>
+    </button>
+  </header>
+  <main id="main">
+    <section class="catalog-masthead" id="top" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="catalog-shell">
+        <h1 id="catalog-title">Perfume <em>catalog</em></h1>
+      </div>
+      <div class="catalog-still-life" aria-hidden="true">
+        <img src="/assets/catalog/yara.webp" width="254" height="575" alt="">
+        <img src="/assets/aristocrat.webp" width="186" height="545" alt="">
+        <img src="/assets/catalog/turathi-blue.webp" width="431" height="662" alt="">
+      </div>
+    </section>
+    <div class="light-section catalog-content">
+      <div class="catalog-shell">
+        <section class="catalog-filters" aria-label="Filter perfumes" hidden>
+          <div class="catalog-filter-groups">
+            <div class="catalog-filter-group" role="group" aria-labelledby="scent-filter-label">
+              <p id="scent-filter-label">Scent</p>
+              <div class="catalog-chips">
+                <button type="button" data-filter="scent" value="fruity" aria-pressed="false">Fruity</button>
+                <button type="button" data-filter="scent" value="fresh" aria-pressed="false">Fresh</button>
+                <button type="button" data-filter="scent" value="floral" aria-pressed="false">Floral</button>
+                <button type="button" data-filter="scent" value="woody" aria-pressed="false">Woody &amp; warm</button>
+              </div>
+            </div>
+            <div class="catalog-filter-group" role="group" aria-labelledby="wearer-filter-label">
+              <p id="wearer-filter-label">Shop for</p>
+              <div class="catalog-chips">
+                <button type="button" data-filter="wearer" value="men" aria-pressed="false">Men</button>
+                <button type="button" data-filter="wearer" value="women" aria-pressed="false">Women</button>
+                <button type="button" data-filter="wearer" value="unisex" aria-pressed="false">Unisex</button>
+              </div>
+            </div>
+          </div>
+          <label class="catalog-search">
+            <span>Search</span>
+            <input id="catalog-search" type="search" placeholder="Perfume or brand" autocomplete="off">
+          </label>
+        </section>
+        <section id="catalog-results" tabindex="-1" aria-labelledby="catalog-results-title">
+          <h2 id="catalog-results-title" class="visually-hidden">Catalog results</h2>
+          <div class="catalog-results-bar">
+            <p class="catalog-count" role="status" aria-atomic="true"></p>
+            <button class="catalog-reset" type="button" hidden>Clear filters</button>
+          </div>
+          <div class="catalog-grid"></div>
+          <p class="catalog-empty" hidden>No perfumes found. Try another search or clear the filters.</p>
+          <noscript><p>Enable JavaScript to browse the perfume catalog.</p></noscript>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><span>Lopez Fragrances</span><a href="#top">Back to top ↑</a></footer>
+  <template id="catalog-card">
+    <article class="catalog-product">
+      <button class="product-visual catalog-photo" type="button" aria-haspopup="dialog">
+        <img alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="catalog-product-details">
+        <p class="catalog-product-brand"></p>
+        <h3></h3>
+        <p class="catalog-product-size"></p>
+        <div class="catalog-product-action">
+          <p class="catalog-product-price"></p>
+          <button type="button" class="catalog-add" aria-haspopup="dialog">
+            <span class="cart-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </template>
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <form method="dialog"><button type="submit" class="cart-close" aria-label="Close cart" autofocus>×</button></form>
+    <h2 id="cart-title">Your cart</h2>
+    <p class="cart-empty">Your cart is empty.</p>
+    <ul class="cart-items" aria-label="Perfumes in your cart" hidden></ul>
+    <div class="cart-order" hidden>
+      <p class="cart-total"><span>Total</span><strong></strong></p>
+      <div class="cart-order-links">
+        <a class="cta cart-order-whatsapp" href="https://wa.me/2348100789016" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a class="cta cart-order-instagram" href="https://ig.me/m/lopez_fragrances" target="_blank" rel="noopener" aria-describedby="instagram-order-status">Order on Instagram</a>
+      </div>
+      <p class="cart-order-note" id="instagram-order-status" role="status">Paste your copied order into the Instagram chat.</p>
+      <div class="cart-order-copy" hidden>
+        <label for="instagram-order-message">Order summary</label>
+        <textarea id="instagram-order-message" rows="5" readonly></textarea>
+      </div>
+    </div>
+    <a class="cart-catalog" href="#catalog-results">Browse the catalog <span aria-hidden="true">↗</span></a>
+  </dialog>
+  <dialog class="cart-dialog" id="add-to-cart-dialog" aria-labelledby="add-to-cart-title" aria-describedby="add-to-cart-product">
+    <h2 id="add-to-cart-title">Add to cart?</h2>
+    <p id="add-to-cart-product"><strong class="add-product-name"></strong> <span class="add-product-price"></span></p>
+    <form class="cart-actions" method="dialog">
+      <button class="cta" type="submit" value="cancel" autofocus>Cancel</button>
+      <button class="cta cart-confirm" type="submit" value="add">Add to cart</button>
+    </form>
+  </dialog>
+  <template id="cart-item">
+    <li class="cart-item">
+      <div><strong class="cart-item-name"></strong><span class="cart-item-price"></span></div>
+      <span class="cart-item-quantity"></span>
+      <button class="cart-remove" type="button">Remove</button>
+    </li>
+  </template>
+</body>
+</html>
