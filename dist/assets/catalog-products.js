@@ -1,4 +1,4 @@
-// Prices supplied by Lopez Fragrances or researched on 3 December 2026.
+// Prices supplied by Lopez Fragrances or researched on 3 December 2026. Lopez Fragrances updated prices on 4 December 2026.
 // International price references converted to naira are marked as estimates.
 const catalogProducts = [
   {
@@ -222,7 +222,7 @@ const catalogProducts = [
     "brand": "Lattafa",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 25000,
+    "price": 40000,
     "wearer": "unisex",
     "scents": [
       "fruity",
@@ -231,8 +231,7 @@ const catalogProducts = [
     "image": "/assets/stock/khaltaat-delight-bottle.webp",
     "width": 314,
     "height": 923,
-    "photoSource": "https://islamboekhandel.nl/cdn/shop/files/lattafa-khaltaat-arbia-silver-edp-eau-parfum-338.webp?v=1787758100&width=3840",
-    "priceSource": "https://www.thescentsstore.com/products/lattafa-khaltaat-al-arabia-royal-delight-edp-100ml-unisex-perfume"
+    "photoSource": "https://islamboekhandel.nl/cdn/shop/files/lattafa-khaltaat-arbia-silver-edp-eau-parfum-338.webp?v=1787758100&width=3840"
   },
   {
     "id": "desert-rose",
@@ -240,7 +239,7 @@ const catalogProducts = [
     "brand": "Zaharat",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 84500,
+    "price": 115000,
     "wearer": "unisex",
     "scents": [
       "fruity",
@@ -249,9 +248,7 @@ const catalogProducts = [
     "image": "/assets/stock/desert-rose.webp",
     "width": 422,
     "height": 880,
-    "photoSource": "https://www.oudkhaleeji.com/wp-content/uploads/2024/05/Desert-Rose-1.png",
-    "priceSource": "https://www.oudkhaleeji.com/product/desert-rose/",
-    "priceEstimated": true
+    "photoSource": "https://www.oudkhaleeji.com/wp-content/uploads/2024/05/Desert-Rose-1.png"
   },
   {
     "id": "khumar-sugar",
@@ -278,7 +275,7 @@ const catalogProducts = [
     "brand": "Wadi Al Khaleej",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 23000,
+    "price": 25000,
     "wearer": "unisex",
     "scents": [
       "fresh",
@@ -288,9 +285,7 @@ const catalogProducts = [
     "image": "/assets/stock/silk-musk.webp",
     "width": 313,
     "height": 1017,
-    "photoSource": "https://res.cloudinary.com/hyyoarxb/image/upload/f_auto,q_auto/v1/library/fuvongqjzhfvpvdt3zyu?_a=BAMAAAkS0",
-    "priceSource": "https://www.noon.com/saudi-en/silk-musk-perfume-100ml/Z9CCA01DF03637EF3D75FZ/p/",
-    "priceEstimated": true
+    "photoSource": "https://res.cloudinary.com/hyyoarxb/image/upload/f_auto,q_auto/v1/library/fuvongqjzhfvpvdt3zyu?_a=BAMAAAkS0"
   },
   {
     "id": "norah-amour",
@@ -298,7 +293,7 @@ const catalogProducts = [
     "brand": "Adyan",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 22500,
+    "price": 68000,
     "wearer": "women",
     "scents": [
       "fruity",
@@ -307,9 +302,7 @@ const catalogProducts = [
     "image": "/assets/stock/norah-amour.webp",
     "width": 382,
     "height": 617,
-    "photoSource": "https://cdn.notinoimg.com/social/adyan/6292257642940_01-o/norah-amour___260112.jpg",
-    "priceSource": "https://oudhalanfar.com/products/norah-amour-by-adyan",
-    "priceEstimated": true
+    "photoSource": "https://cdn.notinoimg.com/social/adyan/6292257642940_01-o/norah-amour___260112.jpg"
   },
   {
     "id": "mira-coco",
@@ -317,7 +310,7 @@ const catalogProducts = [
     "brand": "Le Bonheur",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 51000,
+    "price": 80000,
     "wearer": "unisex",
     "scents": [
       "fruity",
@@ -326,9 +319,7 @@ const catalogProducts = [
     "image": "/assets/stock/mira-coco.webp",
     "width": 578,
     "height": 1150,
-    "photoSource": "https://cdn.shopify.com/s/files/1/0288/5228/9622/files/A8381267-3F8A-42EA-9387-158CA7300C07.jpg?v=1777584350",
-    "priceSource": "https://lebonheurperfumes.com/en/mira-coco-perfume/p1727649427",
-    "priceEstimated": true
+    "photoSource": "https://cdn.shopify.com/s/files/1/0288/5228/9622/files/A8381267-3F8A-42EA-9387-158CA7300C07.jpg?v=1777584350"
   },
   {
     "id": "black-cavalier-royalty",
@@ -336,7 +327,7 @@ const catalogProducts = [
     "brand": "Le Bonheur",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 55000,
+    "price": 80000,
     "wearer": "men",
     "scents": [
       "fresh",
@@ -345,9 +336,7 @@ const catalogProducts = [
     "image": "/assets/stock/black-cavalier-royalty.webp",
     "width": 540,
     "height": 965,
-    "photoSource": "https://oscarfragrance.com/images/products/le-bonheur-black-cavalier-royalty-1.webp",
-    "priceSource": "https://lebonheurperfumes.com/en/black-cavalier-royalty-perfume/p1315631060",
-    "priceEstimated": true
+    "photoSource": "https://oscarfragrance.com/images/products/le-bonheur-black-cavalier-royalty-1.webp"
   },
   {
     "id": "simply-oud",
@@ -355,7 +344,7 @@ const catalogProducts = [
     "brand": "Lattafa",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 29000,
+    "price": 55000,
     "wearer": "unisex",
     "scents": [
       "floral",
@@ -364,8 +353,7 @@ const catalogProducts = [
     "image": "/assets/stock/simply-oud.webp",
     "width": 578,
     "height": 943,
-    "photoSource": "https://cdn.shopify.com/s/files/1/1023/5743/4710/files/rn-image_picker_lib_temp_a4b9df87-38f9-4959-a106-c34a602ea64a.jpg?v=1794227297",
-    "priceSource": "https://perfumesforlessng.com/products/lattafa-simply-oud-edp-100ml-perfume"
+    "photoSource": "https://cdn.shopify.com/s/files/1/1023/5743/4710/files/rn-image_picker_lib_temp_a4b9df87-38f9-4959-a106-c34a602ea64a.jpg?v=1794227297"
   },
   {
     "id": "fiza-birke-gold",
@@ -373,7 +361,7 @@ const catalogProducts = [
     "brand": "Zak Perfumes",
     "strength": "Eau de Parfum",
     "size": 100,
-    "price": 21000,
+    "price": 25000,
     "wearer": "women",
     "scents": [
       "fresh",
@@ -382,9 +370,7 @@ const catalogProducts = [
     "image": "/assets/stock/fiza-birke-gold.webp",
     "width": 993,
     "height": 1150,
-    "photoSource": "https://cdn.shopify.com/s/files/1/0941/1546/3450/files/p-8906149311699-1-fe687856-8366-48f3-9b24-916084cdc973.jpg?v=1776294671",
-    "priceSource": "https://alishaperfumes.cl/products/fiza-birke-gold-edp-100ml",
-    "priceEstimated": true
+    "photoSource": "https://cdn.shopify.com/s/files/1/0941/1546/3450/files/p-8906149311699-1-fe687856-8366-48f3-9b24-916084cdc973.jpg?v=1776294671"
   },
   {
     "id": "arabisc",
