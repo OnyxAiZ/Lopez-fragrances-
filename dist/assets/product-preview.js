@@ -14,6 +14,8 @@
   const plus = dialog.querySelector('.product-preview-plus');
   const count = dialog.querySelector('.product-preview-count');
   const subtotal = dialog.querySelector('.product-preview-subtotal');
+  const purchase = dialog.querySelector('.product-preview-purchase');
+  const add = dialog.querySelector('.product-preview-add');
   const profilesById = new Map(featuredFragranceProfiles.map(({ id, notes }) => [id, notes]));
   let product;
   let trigger;
@@ -43,6 +45,9 @@
     name.textContent = product.name;
     format.textContent = `${product.strength} · ${product.size} mL`;
     price.textContent = formatProductPrice(product);
+    purchase.hidden = Boolean(product.soldOut);
+    add.disabled = Boolean(product.soldOut);
+    add.textContent = product.soldOut ? 'Sold out' : 'Add to cart';
 
     const notes = profilesById.get(product.id);
     const summary = catalogScentNotes[product.id] ?? product.scents.join(', ');
@@ -76,6 +81,7 @@
   form.addEventListener('submit', (event) => {
     if (event.submitter?.value !== 'add') return;
     event.preventDefault();
+    if (product.soldOut) return;
     const start = event.submitter.getBoundingClientRect();
     dialog.close();
     addProductToCart(product, quantity, start);

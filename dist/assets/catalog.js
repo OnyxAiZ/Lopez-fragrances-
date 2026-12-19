@@ -40,6 +40,8 @@
     const add = card.querySelector('.catalog-add');
     add.dataset.shopProduct = product.id;
     add.setAttribute('aria-label', `Add ${product.name} by ${product.brand} to cart`);
+    add.hidden = Boolean(product.soldOut);
+    card.querySelector('.sold-out-badge').hidden = !product.soldOut;
     return card;
   }
 

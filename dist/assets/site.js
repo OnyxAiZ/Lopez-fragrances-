@@ -148,6 +148,7 @@ const cartBadge = cartToggle.querySelector('.cart-badge');
 const cartCountDescription = document.querySelector('#cart-count-description');
 const cartAnnouncement = document.querySelector('.cart-announcement');
 const cartHeadingCount = cartDialog.querySelector('.cart-heading-count');
+const cartStockNote = cartDialog.querySelector('.cart-stock-note');
 const cartUpdates = cartDialog.querySelector('.cart-updates');
 const cartItems = cartDialog.querySelector('.cart-items');
 const cartEmpty = cartDialog.querySelector('.cart-empty');
@@ -168,11 +169,23 @@ const cart = new Map();
 function restoreCart() {
   try {
     const savedCart = JSON.parse(localStorage.getItem(cartKey)) ?? {};
+    const soldOut = [];
     cart.clear();
     for (const [id, quantity] of Object.entries(savedCart)) {
-      if (productsById.has(id) && Number.isSafeInteger(quantity) && quantity > 0) {
-        cart.set(id, quantity);
+      const product = productsById.get(id);
+      if (!product || !Number.isSafeInteger(quantity) || quantity <= 0) continue;
+      if (product.soldOut) {
+        soldOut.push(product.name);
+        continue;
       }
+      cart.set(id, quantity);
+    }
+    cartStockNote.hidden = soldOut.length === 0;
+    if (soldOut.length) {
+      const names = soldOut.join(', ');
+      cartStockNote.textContent = soldOut.length === 1
+        ? `${names} is sold out and was removed from your cart.`
+        : `${names} are sold out and were removed from your cart.`;
     }
   } catch {
     // Preserve the current cart when browser storage cannot be read.
@@ -319,6 +332,7 @@ function animateCartDrop(product, start) {
 }
 
 function addProductToCart(product, quantity, start) {
+  if (product.soldOut) return;
   cart.set(product.id, (cart.get(product.id) ?? 0) + quantity);
   const count = saveCart();
   cartAnnouncement.textContent = `${quantity} × ${product.name} added. ${count} in your cart.`;

@@ -172,13 +172,14 @@ button.catalog-photo {
 }
 .catalog-product h3 {
   margin: 0;
-  font: 500 clamp(25px, 2.6vw, 40px)/.96 var(--serif);
+  font: 500 clamp(25px, 2.6vw, 40px)/.96 var(--font-heading);
   letter-spacing: -.03em;
   overflow-wrap: anywhere;
 }
 .catalog-product-size { margin: 7px 0 12px; color: #614d37; font-size: .83rem; line-height: 1.35; }
 .catalog-product-action {
   display: flex;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 5px;
@@ -187,6 +188,7 @@ button.catalog-photo {
 .catalog-product-price { margin: 0; color: #51351f; font-size: 1rem; font-weight: 650; }
 .catalog-add {
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -205,8 +207,16 @@ button.catalog-photo {
   .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 660px) {
-  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-masthead h1 { max-width: 68%; }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .catalog-product-details { padding-block: 8px 4px; }
+  .catalog-product h3 { font-size: clamp(1.0625rem, 4.5vw, 1.375rem); line-height: 1.13; }
+  .catalog-product-brand { font-size: .6875rem; line-height: 1.25; letter-spacing: .05em; }
+  .catalog-product-size { margin: 5px 0 4px; }
+  .catalog-product-price { font-size: clamp(.875rem, 3.5vw, 1rem); }
+  .catalog-masthead h1 {
+    max-width: 68%;
+    font-size: clamp(48px, 15vw, 60px);
+  }
   .catalog-still-life { right: 15px; bottom: 14%; width: 40vw; }
   .catalog-still-life::before { width: 37vw; }
   .catalog-still-life img:nth-child(2) { height: 78%; }

@@ -1,5 +1,4 @@
 // Prices supplied by Lopez Fragrances or researched on 3 December 2026. Lopez Fragrances updated prices on 4 December 2026.
-// International price references converted to naira are marked as estimates.
 const catalogProducts = [
   {
     "id": "oud-ameeri",
@@ -223,6 +222,7 @@ const catalogProducts = [
     "strength": "Eau de Parfum",
     "size": 100,
     "price": 40000,
+    "soldOut": true,
     "wearer": "unisex",
     "scents": [
       "fruity",
@@ -266,8 +266,7 @@ const catalogProducts = [
     "width": 473,
     "height": 761,
     "photoSource": "https://cdn.shopify.com/s/files/1/0717/4779/7130/files/IMG-3290.webp?v=1772837344",
-    "priceSource": "https://myavalove.com/products/khumar-sugar",
-    "priceEstimated": true
+    "priceSource": "https://myavalove.com/products/khumar-sugar"
   },
   {
     "id": "silk-musk",
@@ -404,7 +403,6 @@ const catalogProducts = [
     "width": 553,
     "height": 1150,
     "photoSource": "https://cdn.shopify.com/s/files/1/0985/0113/2620/files/AmbreNoir-Surrati-Black-ProductPhoto-_5.jpg?v=1761503122",
-    "priceSource": "https://uksurrati.com/products/ambre-noir-extrait-de-parfum-100ml",
-    "priceEstimated": true
+    "priceSource": "https://uksurrati.com/products/ambre-noir-extrait-de-parfum-100ml"
   }
 ];

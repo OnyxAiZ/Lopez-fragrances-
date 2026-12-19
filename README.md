@@ -1,6 +1,6 @@
 # Lopez Fragrances
 
-This export contains the December 4, 2026 storefront, including the updated stock catalog, product photos, and scent previews. The HTML, CSS, JavaScript, logo, product photography, and fonts are in `dist/`. The site runs without a framework, package installation, build step, environment variables, or a backend.
+This export contains the Lopez Fragrances storefront, including the updated stock catalog, product photos, scent previews, and self-hosted Manrope and Inter fonts. The HTML, CSS, JavaScript, logo, product photography, and fonts are in `dist/`. The site runs without a framework, package installation, build step, environment variables, or a backend.
 
 ## Run locally
 

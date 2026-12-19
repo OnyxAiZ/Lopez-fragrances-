@@ -71,7 +71,7 @@
               <span class="bottle-motion"><span class="bottle"><img src="/assets/stock/tiger.webp" alt=""><span class="bottle-shine" aria-hidden="true"></span></span></span>
               <span class="lineup-name">White Tiger</span>
             </button>
-            <button class="lineup-bottle" type="button" data-perfume="oud-ameeri" data-slot="2" aria-pressed="false">
+            <button class="lineup-bottle" type="button" data-perfume="oud-ameeri" data-slot="2" aria-pressed="false" inert>
               <span class="bottle-motion"><span class="bottle"><img src="/assets/stock/oud-ameeri.webp" alt=""><span class="bottle-shine" aria-hidden="true"></span></span></span>
               <span class="lineup-name">Oud Ameeri</span>
             </button>
@@ -91,150 +91,33 @@
       <div class="section-shell">
         <header class="section-heading" data-reveal>
           <p class="eyebrow"><span></span> Lopez Fragrances</p>
-          <h2 id="collection-title">Shop perfumes</h2>
+          <h2 class="visually-hidden" id="collection-title">Perfume collections</h2>
+          <div class="collection-tabs" role="tablist" aria-labelledby="collection-title">
+            <button class="collection-tab" id="new-arrivals-tab" type="button" role="tab" aria-selected="true" aria-controls="new-arrivals">New Arrivals</button>
+            <button class="collection-tab" id="best-selling-tab" type="button" role="tab" aria-selected="false" aria-controls="best-selling" tabindex="-1">Best Selling</button>
+          </div>
         </header>
-        <div class="product-grid">
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="oud-ameeri" aria-label="Preview Oud Ameeri" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/oud-ameeri.webp" width="465" height="1150" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Surrati</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="oud-ameeri" aria-haspopup="dialog" aria-controls="product-preview" disabled>Oud Ameeri</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="oud-ameeri">₦65,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="oud-ameeri" aria-label="Add Oud Ameeri to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="fabulous-marudhai" aria-label="Preview Fabulous Marudhaï" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/fabulous-marudhai.webp" width="622" height="805" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Salvador Dalí</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="fabulous-marudhai" aria-haspopup="dialog" aria-controls="product-preview" disabled>Fabulous Marudhaï</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="fabulous-marudhai">₦150,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="fabulous-marudhai" aria-label="Add Fabulous Marudhaï to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="aristocrat" aria-label="Preview Aristocrat" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/aristocrat.webp" width="186" height="545" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Almas Perfumes</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="aristocrat" aria-haspopup="dialog" aria-controls="product-preview" disabled>Aristocrat</button></h3>
-                <p>Eau de Parfum · 200 mL</p>
-                <p class="price-tag" data-price-for="aristocrat">₦98,500</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="aristocrat" aria-label="Add Aristocrat to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="wealthy-club" aria-label="Preview Wealthy Club" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/wealthy-club.webp" width="361" height="769" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Fariis</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="wealthy-club" aria-haspopup="dialog" aria-controls="product-preview" disabled>Wealthy Club</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="wealthy-club">₦40,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="wealthy-club" aria-label="Add Wealthy Club to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="tiger" aria-label="Preview White Tiger" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/tiger.webp" width="406" height="969" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Ahmed Al Maghribi</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="tiger" aria-haspopup="dialog" aria-controls="product-preview" disabled>White Tiger</button></h3>
-                <p>Extrait de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="tiger">₦105,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="tiger" aria-label="Add White Tiger to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="reef-19" aria-label="Preview Reef 19" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/reef-19-bottle.webp" width="382" height="1148" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Reef Perfumes</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="reef-19" aria-haspopup="dialog" aria-controls="product-preview" disabled>Reef 19</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="reef-19">₦95,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="reef-19" aria-label="Add Reef 19 to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="reef" aria-label="Preview Reef 33" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/reef.webp" width="329" height="960" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Reef Perfumes</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="reef" aria-haspopup="dialog" aria-controls="product-preview" disabled>Reef 33</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="reef">₦95,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="reef" aria-label="Add Reef 33 to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="intoxicate" aria-label="Preview La Fede Intoxicate" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/intoxicate-bottle.webp" width="594" height="925" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Khadlaj</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="intoxicate" aria-haspopup="dialog" aria-controls="product-preview" disabled>La Fede Intoxicate</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="intoxicate">₦90,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="intoxicate" aria-label="Add La Fede Intoxicate to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="legend-gold" aria-label="Preview Legend Gold" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/legend-gold.webp" width="739" height="1150" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Oud Khaleeji</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="legend-gold" aria-haspopup="dialog" aria-controls="product-preview" disabled>Legend Gold</button></h3>
-                <p>Eau de Parfum · 100 mL</p>
-                <p class="price-tag" data-price-for="legend-gold">₦105,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="legend-gold" aria-label="Add Legend Gold to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
-          <article class="product-card">
-            <button class="product-visual product-visual--aristocrat" type="button" data-preview-product="madawi" aria-label="Preview Madawi" aria-haspopup="dialog" aria-controls="product-preview" disabled>
-              <img src="/assets/stock/madawi.webp" width="289" height="705" alt="" loading="lazy">
-            </button>
-            <div class="card-content">
-              <div>
-                <p class="card-label">Arabian Oud</p>
-                <h3><button type="button" class="product-name-button" data-preview-product="madawi" aria-haspopup="dialog" aria-controls="product-preview" disabled>Madawi</button></h3>
-                <p>Eau de Parfum · 90 mL</p>
-                <p class="price-tag" data-price-for="madawi">₦185,000</p>
-              </div>
-              <button class="card-link" type="button" data-shop-product="madawi" aria-label="Add Madawi to cart" disabled><span class="cart-icon" aria-hidden="true"></span></button>
-            </div>
-          </article>
+        <div class="collection-panels">
+          <div class="collection-panel" id="new-arrivals" role="tabpanel" aria-labelledby="new-arrivals-tab" tabindex="0">
+            <div class="product-grid"></div>
+          </div>
+          <div class="collection-panel" id="best-selling" role="tabpanel" aria-labelledby="best-selling-tab" tabindex="0" inert>
+            <div class="product-grid"></div>
+          </div>
         </div>
+        <template id="collection-product">
+          <article class="product-card">
+            <button class="product-visual product-visual--aristocrat" type="button" aria-haspopup="dialog" aria-controls="product-preview">
+              <img alt="" loading="lazy" decoding="async">
+            </button>
+            <p class="card-label"></p>
+            <h3><button type="button" class="product-name-button" aria-haspopup="dialog" aria-controls="product-preview"></button></h3>
+            <p class="card-format"></p>
+            <p class="price-tag"></p>
+            <button class="card-link" type="button"><span class="cart-icon" aria-hidden="true"></span></button>
+            <span class="sold-out-badge" hidden>Sold out</span>
+          </article>
+        </template>
         <a class="cta collection-catalog" href="/catalog/">View full catalog</a>
       </div>
     </section>
@@ -333,6 +216,7 @@
       <form method="dialog"><button type="submit" class="cart-close" aria-label="Close cart" autofocus>×</button></form>
       <h2 id="cart-title">Your cart</h2>
       <p class="cart-heading-count" hidden></p>
+      <p class="cart-stock-note" hidden></p>
       <div class="cart-updates visually-hidden" role="status"></div>
     </header>
     <div class="cart-body">
